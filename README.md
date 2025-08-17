@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project is an AI-powered chatbot built as part of a 6-week AI/ML portfolio to demonstrate proficiency in natural language processing (NLP), model fine-tuning, and web deployment. The chatbot uses `microsoft/DialoGPT-small`, fine-tuned with the SQuAD 2.0 dataset to provide accurate answers to factual, conceptual, and unanswerable questions. The application is built with Flask for a user-friendly web interface and is designed to be deployed on platforms like Render or PythonAnywhere.
+This project is an AI-powered chatbot built as part of a 6-week AI/ML portfolio to demonstrate proficiency in natural language processing (NLP), model fine-tuning, and web deployment. The chatbot uses `microsoft/DialoGPT-medium`, fine-tuned with the SQuAD 2.0 dataset to provide accurate answers to factual, conceptual, and unanswerable questions. The application is built with Flask for a user-friendly web interface and is designed to be deployed on platforms like Render or PythonAnywhere.
 
 ### Features
 
@@ -116,39 +116,6 @@ Runs on [http://127.0.0.1:5000](http://127.0.0.1:5000).
 **Example:**
 - Input: `"Who discovered penicillin?"`
 - Output: `"Alexander Fleming"` (post-fine-tuning).
-
-## Future Work
-
-- **Day 33:** Build an English-Tamil translator using Helsinki-NLP/opus-mt-en-ta.
-- **Day 34:** Deploy chatbot and translator on Render/PythonAnywhere.
-- **Enhancements:** Add chat history for multi-turn conversations, fine-tune with TriviaQA for broader topics, or integrate a Tamil QA dataset.
-
-## Tamil Translator (Week 5, Day 33 Example)
-
-```python
-from flask import Flask, request, render_template
-from transformers import MarianMTModel, MarianTokenizer
-
-app = Flask(__name__)
-
-model_name = "Helsinki-NLP/opus-mt-en-ta"
-tokenizer = MarianTokenizer.from_pretrained(model_name)
-model = MarianMTModel.from_pretrained(model_name)
-
-@app.route("/", methods=["GET", "POST"])
-def translate():
-    input_text = ""
-    translated_text = ""
-    if request.method == "POST":
-        input_text = request.form["text"]
-        inputs = tokenizer(input_text, return_tensors="pt", padding=True)
-        translated = model.generate(**inputs)
-        translated_text = tokenizer.batch_decode(translated, skip_special_tokens=True)[0]
-    return render_template("translate.html", input_text=input_text, translated_text=translated_text)
-
-if __name__ == "__main__":
-    app.run(debug=True)
-```
 
 ## Contact
 
