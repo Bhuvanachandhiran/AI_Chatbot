@@ -85,29 +85,6 @@ Runs on [http://127.0.0.1:5000](http://127.0.0.1:5000).
 - Unanswerable: `"What is Cleopatra’s favorite food?"` (Expected: `"No answer available"`)
 - Local Context: `"What is the capital of Tamil Nadu?"` (Expected: `"Chennai"`)
 
-## Deployment
-
-### Render
-
-- Push to GitHub.
-- Create a Web Service on Render, set runtime to Python, and use:
-  ```
-  gunicorn app:app
-  ```
-- Set environment variable:
-  ```
-  HF_HUB_DISABLE_SYMLINKS_WARNING=true
-  ```
-
-### PythonAnywhere
-
-- Upload files via Files tab.
-- Install dependencies:
-  ```
-  pip install -r requirements.txt
-  ```
-- Configure Web App with `app.py`.
-
 ## Results
 
 - **Current Performance:** Fine-tuned for 3 epochs on 5000 SQuAD 2.0 samples, improving factual QA over base DialoGPT.
@@ -117,9 +94,3 @@ Runs on [http://127.0.0.1:5000](http://127.0.0.1:5000).
 - Input: `"Who discovered penicillin?"`
 - Output: `"Alexander Fleming"` (post-fine-tuning).
 
-## Contact
-
-- **GitHub:** Bhuvanachandhiran
-- **LinkedIn:** www.linkedin.com/in/p-bhuvanachandhiran
-
-**Portfolio Goal:** Showcase AI/ML skills for Chennai-based AI roles.
